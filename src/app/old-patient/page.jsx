@@ -117,32 +117,37 @@ const OldPatientPage = () => {
 
   return (
     <>
-      <div className="bg-gradient-to-br from-purple-100 to-indigo-100 min-h-screen flex flex-col">
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative overflow-hidden">
+        {/* Animated Background Elements */}
+        <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-cyan-500/5 rounded-full blur-3xl animate-pulse delay-500"></div>
+
         <MediCareNavbar />
-        <main className="flex-grow">
-          <div className="min-h-screen bg-gradient-to-br from-purple-100 to-indigo-100 p-10">
+        <main className="relative flex-grow">
+          <div className="min-h-screen p-10 pb-16">
             <div className="max-w-7xl mx-auto grid lg:grid-cols-3 gap-12">
               {/* Left: Patient List */}
               <div className="lg:col-span-2">
                 <div className="mb-8 flex items-center gap-4">
-                  <Search className="text-gray-600 w-6 h-6" />
+                  <Search className="text-cyan-400 w-6 h-6" />
                   <Input
                     placeholder="Search Patient ID (e.g., P001)"
                     value={searchId}
                     onChange={(e) => setSearchId(e.target.value)}
-                    className="w-full max-w-xl h-14 text-lg rounded-xl px-5 shadow-md focus:ring-4 focus:ring-purple-300"
+                    className="w-full max-w-xl h-14 text-lg rounded-xl px-5 bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:ring-4 focus:ring-purple-500/50 focus:border-purple-500 transition-all duration-300"
                   />
                   {searchId && (
                     <button
                       onClick={handleClearSearch}
-                      className="flex items-center text-sm text-red-500 hover:text-red-700"
+                      className="flex items-center text-sm text-red-400 hover:text-red-300 transition-colors duration-300"
                     >
                       <XCircle className="w-5 h-5 mr-1" /> Clear
                     </button>
                   )}
                 </div>
 
-                <h2 className="text-3xl font-bold text-gray-800 mb-6">
+                <h2 className="text-3xl font-bold bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent mb-6">
                   {searchId
                     ? `Showing Result for "${searchId}"`
                     : `Patients on ${format(selectedDate, "MMMM d, yyyy")}`}
@@ -153,84 +158,158 @@ const OldPatientPage = () => {
                     {filteredPatients.map((p) => (
                       <Card
                         key={p.id}
-                        className="flex items-center p-6 bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 border-l-8 border-purple-500"
+                        className="group relative bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 hover:border-white/20 transition-all duration-500 overflow-hidden p-6 hover:shadow-2xl hover:shadow-purple-500/25 hover:scale-[1.02]"
                       >
-                        <div className="flex-1 space-y-1">
-                          <h3 className="text-xl font-bold text-gray-800">
-                            {p.name}
-                          </h3>
-                          <p className="text-sm text-gray-500">Patient ID: {p.id}</p>
+                        <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <div className="relative flex items-center border-l-4 border-purple-500 pl-4">
+                          <div className="flex-1 space-y-2">
+                            <h3 className="text-xl font-bold text-white">
+                              {p.name}
+                            </h3>
+                            <p className="text-sm text-slate-400">Patient ID: {p.id}</p>
+                          </div>
+                          <div className="grid grid-cols-2 gap-4 w-2/3 text-sm text-slate-300">
+                            <div className="flex items-center gap-2">
+                              <ClipboardSignature className="w-4 h-4 text-purple-400" />
+                              <span>
+                                <strong className="text-white">Symptoms:</strong> {p.symptoms}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Info className="w-4 h-4 text-blue-400" />
+                              <span>
+                                <strong className="text-white">Age:</strong> {p.age}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <User className="w-4 h-4 text-pink-400" />
+                              <span>
+                                <strong className="text-white">Gender:</strong> {p.gender}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <CalendarDays className="w-4 h-4 text-green-400" />
+                              <span>
+                                <strong className="text-white">Visited:</strong> {p.date}
+                              </span>
+                            </div>
+                          </div>
+                          <button
+                            onClick={() => {
+                              localStorage.clear();
+                              localStorage.setItem("pdfDataView", JSON.stringify(p.fullData));
+                              window.location.href = "/pdf-template";
+                            }}
+                            className="ml-6 bg-gradient-to-r from-purple-600 to-blue-600 text-white px-6 py-3 rounded-xl text-sm font-semibold hover:from-purple-700 hover:to-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
+                          >
+                            Download PDF
+                          </button>
                         </div>
-                        <div className="grid grid-cols-2 gap-4 w-2/3 text-sm text-gray-700">
-                          <div className="flex items-center gap-2">
-                            <ClipboardSignature className="w-4 h-4 text-purple-500" />
-                            <span>
-                              <strong>Symptoms:</strong> {p.symptoms}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Info className="w-4 h-4 text-blue-500" />
-                            <span>
-                              <strong>Age:</strong> {p.age}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <User className="w-4 h-4 text-pink-500" />
-                            <span>
-                              <strong>Gender:</strong> {p.gender}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <CalendarDays className="w-4 h-4 text-green-600" />
-                            <span>
-                              <strong>Visited:</strong> {p.date}
-                            </span>
-                          </div>
-                        </div>
-                        <button
-                          onClick={() => {
-                            localStorage.clear();
-                            localStorage.setItem("pdfDataView", JSON.stringify(p.fullData));
-                            window.location.href = "/pdf-template";
-                          }}
-                          className="ml-6 bg-purple-600 text-white px-5 py-2 rounded-xl text-sm font-semibold hover:bg-purple-700 transition"
-                        >
-                          Download PDF
-                        </button>
                       </Card>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-gray-500 italic mt-4">No patients found.</p>
+                  <p className="text-slate-400 italic mt-4">No patients found.</p>
                 )}
               </div>
 
               {/* Right: Calendar */}
-              <div className="lg:col-span-1  top-24 right-10 bg-white rounded-3xl shadow-xl p-6 border border-purple-300 max-h-[450px] overflow-hidden z-50">
-                <h3 className="text-2xl font-bold text-purple-700 flex items-center gap-3 mb-6">
-                  <CalendarDays className="w-6 h-6" />
+              <div className="lg:col-span-1 top-24 right-10 group relative bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 hover:border-white/20 transition-all duration-500 p-6 max-h-[450px] overflow-hidden z-50">
+                <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl"></div>
+                <h3 className="relative text-2xl font-bold bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent flex items-center gap-3 mb-6">
+                  <CalendarDays className="w-6 h-6 text-cyan-400" />
                   Select Date
                 </h3>
-                <Calendar
-                  value={selectedDate}
-                  onChange={(date) => {
-                    setSelectedDate(date);
-                    setSearchId("");
-                  }}
-                  locale="en-US"
-                  className="rounded-xl border-0 shadow-md scale-105"
-                  tileClassName={({ date }) =>
-                    format(date, "yyyy-MM-dd") === format(selectedDate, "yyyy-MM-dd")
-                      ? "bg-purple-500 text-white rounded-full"
-                      : ""
-                  }
-                />
+                <div className="relative calendar-dark">
+                  <Calendar
+                    value={selectedDate}
+                    onChange={(date) => {
+                      setSelectedDate(date);
+                      setSearchId("");
+                    }}
+                    locale="en-US"
+                    className="rounded-xl border-0 bg-white/5 backdrop-blur-sm text-white scale-105"
+                    tileClassName={({ date }) =>
+                      format(date, "yyyy-MM-dd") === format(selectedDate, "yyyy-MM-dd")
+                        ? "bg-purple-500 text-white rounded-full"
+                        : "text-slate-300 hover:bg-white/10"
+                    }
+                  />
+                </div>
               </div>
             </div>
           </div>
         </main>
         <MediCareFooter />
       </div>
+
+      <style jsx global>{`
+        .calendar-dark .react-calendar {
+          background: transparent !important;
+          border: none !important;
+          color: white !important;
+        }
+        
+        .calendar-dark .react-calendar__navigation button {
+          color: white !important;
+          background: rgba(255, 255, 255, 0.05) !important;
+          border-radius: 0.5rem !important;
+          margin: 0.25rem !important;
+        }
+        
+        .calendar-dark .react-calendar__navigation button:enabled:hover,
+        .calendar-dark .react-calendar__navigation button:enabled:focus {
+          background: rgba(147, 51, 234, 0.3) !important;
+        }
+        
+        .calendar-dark .react-calendar__month-view__weekdays {
+          color: rgb(148, 163, 184) !important;
+          font-weight: 600 !important;
+        }
+        
+        .calendar-dark .react-calendar__tile {
+          color: rgb(203, 213, 225) !important;
+          background: transparent !important;
+          border-radius: 0.5rem !important;
+          margin: 0.125rem !important;
+        }
+        
+        .calendar-dark .react-calendar__tile:enabled:hover,
+        .calendar-dark .react-calendar__tile:enabled:focus {
+          background: rgba(255, 255, 255, 0.1) !important;
+        }
+        
+        .calendar-dark .react-calendar__tile--active {
+          background: linear-gradient(to bottom right, rgb(147, 51, 234), rgb(79, 70, 229)) !important;
+          color: white !important;
+        }
+        
+        .calendar-dark .react-calendar__tile--now {
+          background: rgba(6, 182, 212, 0.2) !important;
+          color: rgb(6, 182, 212) !important;
+        }
+
+        @keyframes pulse {
+          0%, 100% {
+            opacity: 1;
+          }
+          50% {
+            opacity: 0.5;
+          }
+        }
+        
+        .animate-pulse {
+          animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .delay-500 {
+          animation-delay: 500ms;
+        }
+        
+        .delay-1000 {
+          animation-delay: 1000ms;
+        }
+      `}</style>
     </>
   );
 };

@@ -23,6 +23,16 @@ export async function POST(req) {
       remarks
     } = body;
 
+    // Helper function to ensure data is in array format
+    const ensureArray = (data) => {
+      if (Array.isArray(data)) return data;
+      if (typeof data === 'string') {
+        if (data.trim() === '') return [];
+        return data.split(',').map(item => item.trim()).filter(item => item !== '');
+      }
+      return [];
+    };
+
     // Check if report already exists
     const existing = await Report.findOne({ reportId });
     if (existing) {
@@ -43,9 +53,9 @@ export async function POST(req) {
       bloodType,
       weight,
       contact,
-      symptoms,
-      observations,
-      prescription,
+      symptoms: ensureArray(symptoms),
+      observations: ensureArray(observations),
+      prescription: ensureArray(prescription),
       remarks
     });
 

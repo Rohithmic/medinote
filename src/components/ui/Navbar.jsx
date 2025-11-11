@@ -12,41 +12,58 @@ export default function MedinoteNavbar() {
   const { user, isSignedIn } = useUser();
 
   return (
-    <nav className="w-full bg-gradient-to-r from-indigo-900 via-purple-900 to-pink-900 border-b border-purple-500/20 shadow-2xl backdrop-blur-sm mb-8">
-      <div className="w-full px-6 sm:px-8 lg:px-12 xl:px-16">
-        <div className="flex justify-between items-center h-20">
-          {/* Logo */}
-          <Link href="/home" className="flex flex-col justify-center" aria-label="medinote home">
-            <div className="flex items-center space-x-3 flex-shrink-0">
-              <div className="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-3xl flex items-center justify-center shadow-xl hover:scale-105 transform transition-transform duration-300">
-                <svg className="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <path d="M12 2C8.134 2 5 5.134 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.866-3.134-7-7-7z" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-                  <circle cx="12" cy="9" r="2.2" fill="currentColor" />
-                </svg>
-              </div>
+    <nav className="w-full relative overflow-hidden mb-8">
+      {/* Animated background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-purple-500/20 to-pink-500/10"></div>
+      <div className="absolute inset-0 backdrop-blur-xl bg-black/20"></div>
+      
+      {/* Floating blur elements */}
+      <div className="absolute top-0 left-1/4 w-32 h-32 bg-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
+      <div className="absolute bottom-0 right-1/3 w-24 h-24 bg-purple-500/20 rounded-full blur-2xl animate-pulse delay-1000"></div>
+      
+      <div className="relative border-b border-white/10 shadow-2xl">
+        <div className="w-full px-6 sm:px-8 lg:px-12 xl:px-16">
+          <div className="flex justify-between items-center h-20">
+            {/* Logo */}
+            <Link href="/home" className="flex flex-col justify-center group" aria-label="medinote home">
+              <div className="flex items-center space-x-4 flex-shrink-0">
+                <div className="relative">
+                  <div className="w-14 h-14 bg-gradient-to-br from-blue-500/20 to-purple-500/20 backdrop-blur-xl rounded-2xl flex items-center justify-center shadow-2xl border border-white/10 group-hover:scale-110 group-hover:border-white/20 transition-all duration-500">
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/30 to-purple-500/30 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <svg className="relative w-8 h-8 text-white group-hover:text-blue-300 transition-colors duration-300" viewBox="0 0 24 24" fill="none" aria-hidden>
+                      <path d="M12 2C8.134 2 5 5.134 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.866-3.134-7-7-7z" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+                      <circle cx="12" cy="9" r="2.2" fill="currentColor" />
+                    </svg>
+                  </div>
+                </div>
 
-              <div className="hidden sm:block">
-                <h1 className="text-xl lg:text-2xl font-extrabold text-white tracking-tight">medinote</h1>
-                <p className="text-xs text-cyan-200 -mt-1">Professional Medical Records</p>
+                <div className="hidden sm:block">
+                  <h1 className="text-2xl lg:text-3xl font-bold bg-gradient-to-r from-white via-blue-100 to-purple-100 bg-clip-text text-transparent tracking-tight group-hover:from-blue-300 group-hover:to-purple-300 transition-all duration-300">medinote</h1>
+                  <p className="text-sm text-slate-300 -mt-1 group-hover:text-blue-300 transition-colors duration-300">Professional Medical Records</p>
+                </div>
               </div>
-            </div>
-          </Link>
+            </Link>
 
           {/* Desktop Nav Links */}
           <div className="hidden lg:flex items-center space-x-4 justify-center flex-grow overflow-x-auto">
-            <nav aria-label="Primary Navigation" className="flex items-center gap-3">
-              <button onClick={() => router.push('/home')} className="px-4 py-2 text-white bg-white/5 hover:bg-white/10 rounded-lg transition-colors duration-200 font-medium text-sm">
-                Dashboard
+            <nav aria-label="Primary Navigation" className="flex items-center gap-4">
+              <button onClick={() => router.push('/home')} className="group relative px-6 py-3 bg-white/5 backdrop-blur-xl border border-white/10 hover:border-white/20 rounded-2xl transition-all duration-300 font-medium text-sm text-white hover:bg-white/10">
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <span className="relative">Dashboard</span>
               </button>
-              <button onClick={() => router.push('/new-patient')} className="px-4 py-2 text-white bg-white/5 hover:bg-white/10 rounded-lg transition-colors duration-200 font-medium text-sm">
-                New Patient
+              <button onClick={() => router.push('/new-patient')} className="group relative px-6 py-3 bg-white/5 backdrop-blur-xl border border-white/10 hover:border-white/20 rounded-2xl transition-all duration-300 font-medium text-sm text-white hover:bg-white/10">
+                <div className="absolute inset-0 bg-gradient-to-r from-green-500/20 to-teal-500/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <span className="relative">New Patient</span>
               </button>
-              <button onClick={() => router.push('/old-patient')} className="px-4 py-2 text-white bg-white/5 hover:bg-white/10 rounded-lg transition-colors duration-200 font-medium text-sm">
-                Patients
+              <button onClick={() => router.push('/old-patient')} className="group relative px-6 py-3 bg-white/5 backdrop-blur-xl border border-white/10 hover:border-white/20 rounded-2xl transition-all duration-300 font-medium text-sm text-white hover:bg-white/10">
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <span className="relative">Patients</span>
               </button>
-              <div className="ml-2 w-px h-6 bg-white/10" />
-              <button onClick={() => router.push('/pdf-template')} className="px-3 py-1.5 text-cyan-200 bg-cyan-900/10 hover:bg-cyan-900/20 rounded-md text-xs font-semibold">
-                PDF Template
+              <div className="ml-2 w-px h-8 bg-gradient-to-b from-transparent via-white/20 to-transparent" />
+              <button onClick={() => router.push('/pdf-template')} className="group relative px-5 py-2.5 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 backdrop-blur-xl border border-cyan-400/30 hover:border-cyan-300/50 rounded-xl text-cyan-300 hover:text-cyan-200 transition-all duration-300 text-sm font-semibold shadow-lg">
+                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <span className="relative">PDF Template</span>
               </button>
             </nav>
           </div>
@@ -55,22 +72,24 @@ export default function MedinoteNavbar() {
           <div className="hidden md:flex items-center space-x-4 flex-shrink-0">
             {isSignedIn ? (
               <>
-              <Link href="/profile" className="flex items-center space-x-3 cursor-pointer group">
-                <div className="w-10 h-10 bg-gradient-to-br from-pink-400 via-purple-500 to-indigo-600 rounded-full overflow-hidden shadow-lg ring-2 ring-white/20">
+              <Link href="/profile" className="group flex items-center space-x-4 cursor-pointer relative p-3 bg-white/5 backdrop-blur-xl border border-white/10 hover:border-white/20 rounded-2xl transition-all duration-300">
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="relative w-12 h-12 bg-gradient-to-br from-pink-400 via-purple-500 to-indigo-600 rounded-xl overflow-hidden shadow-lg ring-2 ring-white/20 group-hover:ring-white/30 group-hover:scale-105 transition-all duration-300">
                   <img src={user?.imageUrl} alt={user?.fullName || "User"} className="w-full h-full object-cover" />
                 </div>
-                <div className="text-left">
-                  <p className="text-white font-semibold text-sm">{user?.fullName}</p>
-                  <p className="text-cyan-200 text-xs">{user?.primaryEmailAddress?.emailAddress}</p>
+                <div className="relative text-left">
+                  <p className="text-white font-semibold text-sm group-hover:text-purple-200 transition-colors duration-300">{user?.fullName}</p>
+                  <p className="text-slate-300 text-xs group-hover:text-slate-200 transition-colors duration-300">{user?.primaryEmailAddress?.emailAddress}</p>
                 </div>
                 </Link>
               </>
             ) : (
               <SignInButton mode="modal">
                 <button
-                  className="px-4 py-2.5 bg-white/10 text-white hover:bg-white/20 rounded-xl transition-all duration-300 font-medium backdrop-blur-sm border border-white/10 hover:border-white/20 shadow-md text-sm"
+                  className="group relative px-6 py-3 bg-white/10 backdrop-blur-xl text-white hover:text-blue-200 border border-white/20 hover:border-blue-400/50 rounded-2xl transition-all duration-300 font-medium text-sm shadow-lg hover:shadow-xl hover:scale-105"
                 >
-                  Sign In
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <span className="relative">Sign In</span>
                 </button>
               </SignInButton>
 
@@ -79,57 +98,65 @@ export default function MedinoteNavbar() {
 
           {/* Mobile Menu Toggle */}
           <div className="lg:hidden">
-            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 text-white hover:bg-white/10 rounded-lg transition-colors duration-200">
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="group relative p-3 bg-white/5 backdrop-blur-xl border border-white/10 hover:border-white/20 rounded-2xl transition-all duration-300 text-white hover:scale-105">
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div className="relative">
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </div>
             </button>
           </div>
         </div>
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden py-4 border-t border-white/10">
-            <div className="flex flex-col space-y-3">
-              <button onClick={() => { router.push('/home'); setMobileMenuOpen(false); }} className="px-4 py-2.5 text-white/90 hover:text-white hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-600 rounded-xl transition-all duration-300 font-medium backdrop-blur-sm border border-white/10 hover:border-blue-500/30 text-left">
-                My Dashboard
+          <div className="lg:hidden py-6 border-t border-white/10 backdrop-blur-xl">
+            <div className="flex flex-col space-y-4">
+              <button onClick={() => { router.push('/home'); setMobileMenuOpen(false); }} className="group relative mx-2 px-6 py-4 bg-white/5 backdrop-blur-xl border border-white/10 hover:border-white/20 rounded-2xl transition-all duration-300 font-medium text-left text-white">
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <span className="relative">My Dashboard</span>
               </button>
-              <button onClick={() => { router.push('/new-patient'); setMobileMenuOpen(false); }} className="px-4 py-2.5 text-white/90 hover:text-white hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-600 rounded-xl transition-all duration-300 font-medium backdrop-blur-sm border border-white/10 hover:border-blue-500/30 hover:shadow-lg text-left">
-                Add New Patient
+              <button onClick={() => { router.push('/new-patient'); setMobileMenuOpen(false); }} className="group relative mx-2 px-6 py-4 bg-white/5 backdrop-blur-xl border border-white/10 hover:border-white/20 rounded-2xl transition-all duration-300 font-medium text-left text-white">
+                <div className="absolute inset-0 bg-gradient-to-r from-green-500/20 to-teal-500/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <span className="relative">Add New Patient</span>
               </button>
-              <button onClick={() => { router.push('/old-patient'); setMobileMenuOpen(false); }} className="px-4 py-2.5 text-white/90 hover:text-white hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-600 rounded-xl transition-all duration-300 font-medium backdrop-blur-sm border border-white/10 hover:border-blue-500/30 text-left">
-                Old Patient
+              <button onClick={() => { router.push('/old-patient'); setMobileMenuOpen(false); }} className="group relative mx-2 px-6 py-4 bg-white/5 backdrop-blur-xl border border-white/10 hover:border-white/20 rounded-2xl transition-all duration-300 font-medium text-left text-white">
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <span className="relative">Old Patient</span>
               </button>
 
               {/* Mobile User Section */}
               {isSignedIn ? (
                 <>
                   <div
-                    className="flex items-center justify-between mt-4 px-4 py-2 border-t border-white/10 cursor-pointer"
+                    className="group relative mx-2 flex items-center justify-between mt-6 px-6 py-4 border-t border-white/10 cursor-pointer bg-white/5 backdrop-blur-xl rounded-2xl transition-all duration-300"
                     onClick={() => setMobileDropdownOpen(!mobileDropdownOpen)}
                   >
-                    <Link href="/profile" className="flex items-center space-x-3 cursor-pointer group">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-pink-400 via-purple-500 to-indigo-600 rounded-full overflow-hidden shadow-lg ring-2 ring-white/20">
+                    <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <Link href="/profile" className="relative flex items-center space-x-4 cursor-pointer">
+                    <div className="flex items-center space-x-4">
+                      <div className="w-12 h-12 bg-gradient-to-br from-pink-400 via-purple-500 to-indigo-600 rounded-xl overflow-hidden shadow-lg ring-2 ring-white/20">
                         <img src={user?.imageUrl} alt={user?.fullName || "User"} className="w-full h-full object-cover" />
                       </div>
-                      <div className="text-sm text-white font-semibold">{user?.fullName}</div>
+                      <div className="text-white font-semibold">{user?.fullName}</div>
                     </div>
                     </Link>
-                    <ChevronDown className={`w-5 h-5 text-white transition-transform ${mobileDropdownOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`relative w-5 h-5 text-white transition-transform ${mobileDropdownOpen ? 'rotate-180' : ''}`} />
                   </div>
                   {mobileDropdownOpen && (
-                    <div className="px-4 pt-2 pb-4 space-y-2 text-sm text-white/80">
-                      <p className="text-white">{user?.primaryEmailAddress?.emailAddress}</p>
+                    <div className="mx-2 px-6 pt-4 pb-6 space-y-3 bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10">
+                      <p className="text-slate-300 text-sm">{user?.primaryEmailAddress?.emailAddress}</p>
                       <button
                         onClick={() => router.push('/profile')}
-                        className="w-full text-left hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg"
+                        className="group relative w-full text-left px-4 py-3 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-xl transition-all duration-300 text-white"
                       >
-                        View Profile
+                        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <span className="relative">View Profile</span>
                       </button>
                       <button
                         onClick={() => router.push('/sign-out')}
-                        className="w-full text-left hover:text-white hover:bg-white/10 px-3 py-2 rounded-lg"
+                        className="group relative w-full text-left px-4 py-3 bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-400/30 rounded-xl transition-all duration-300 text-white hover:text-red-200"
                       >
-                        Sign Out
+                        <span className="relative">Sign Out</span>
                       </button>
                     </div>
                   )}
@@ -138,9 +165,10 @@ export default function MedinoteNavbar() {
                 <SignInButton mode="modal">
                   <button
                     onClick={() => setMobileMenuOpen(false)}
-                    className="mt-4 px-4 py-2.5 bg-white/10 text-white hover:bg-white/20 rounded-xl transition-all duration-300 font-medium backdrop-blur-sm border border-white/10 hover:border-white/20 text-left"
+                    className="group relative mx-2 mt-6 px-6 py-4 bg-white/10 backdrop-blur-xl text-white border border-white/20 hover:border-blue-400/50 rounded-2xl transition-all duration-300 font-medium text-left"
                   >
-                    Sign In
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <span className="relative">Sign In</span>
                   </button>
                 </SignInButton>
 
@@ -148,6 +176,7 @@ export default function MedinoteNavbar() {
             </div>
           </div>
         )}
+        </div>
       </div>
     </nav>
   );

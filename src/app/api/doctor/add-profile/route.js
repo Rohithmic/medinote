@@ -2,8 +2,9 @@ import { NextResponse } from 'next/server';
 import { getAuth } from '@clerk/nextjs/server';
 import connectDB from '@/lib/db.js';
 import Doctor from '@/models/doctorModel.js';
-import { writeFile, mkdir } from 'fs/promises';
+import { unlink, writeFile, mkdir } from 'fs/promises';
 import path from 'path';
+import cloudinary from '@/lib/cloudinary.js';
 
 export async function GET(req) {
   await connectDB();
@@ -25,15 +26,16 @@ export async function POST(req) {
   const signatureFile = formData.get("signature");
   const stampFile = formData.get("stamp");
 
-  const uploadDir = path.join(process.cwd(), "public/uploads");
-  await mkdir(uploadDir, { recursive: true });
-
-  const saveFile = async (file, prefix) => {
+  // Helper to upload to Cloudinary
+  const uploadToCloudinary = async (file, folder, prefix) => {
     const buffer = Buffer.from(await file.arrayBuffer());
-    const filename = `${prefix}-${Date.now()}-${file.name}`;
-    const filePath = path.join(uploadDir, filename);
-    await writeFile(filePath, buffer);
-    return `/uploads/${filename}`;
+    const tempFilename = `${prefix}-${Date.now()}-${file.name}`;
+    const tempPath = path.join(process.cwd(), 'tmp', tempFilename);
+    await mkdir(path.join(process.cwd(), 'tmp'), { recursive: true });
+    await writeFile(tempPath, buffer);
+    const result = await cloudinary.uploader.upload(tempPath, { folder });
+    await unlink(tempPath);
+    return result.secure_url;
   };
 
   const updateData = {
@@ -42,11 +44,11 @@ export async function POST(req) {
   };
 
   if (signatureFile && typeof signatureFile !== "string" && signatureFile.name) {
-    updateData.signatureUrl = await saveFile(signatureFile, "sig");
+    updateData.signatureUrl = await uploadToCloudinary(signatureFile, 'signatures', 'sig');
   }
 
   if (stampFile && typeof stampFile !== "string" && stampFile.name) {
-    updateData.stampUrl = await saveFile(stampFile, "stamp");
+    updateData.stampUrl = await uploadToCloudinary(stampFile, 'stamps', 'stamp');
   }
 
   const doctor = await Doctor.findOneAndUpdate(
